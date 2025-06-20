@@ -1,0 +1,7 @@
+ICBM MOD "Slow Deployment"
+
+Version "1.0.0"
+
+Descripton "Units take time to deploy and are vulnerable."
+
+ChangeLog "Initial"
