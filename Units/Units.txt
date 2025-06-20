@@ -1,5 +1,3 @@
-
-
 // ADD EXISTING UNIT , OR CREATE A NEW ONE. ANY NEW TECH/RADAR/MISSILE/ICON/ETC WILL NEED TO BE ADDED TO OTHER .TXT FILES IN THEIR CORRECT FOLDERS AND TO NAME A NEW UNIT PROPERLY A NEW TECH ENTRY AND LANG FILE ENTRY WILL NE NEEDED // 
 
   MinTimeToOccupyCity 150
@@ -4848,6 +4846,7 @@ Config "Fusion ABM"
   ImprovedBy "Experimental_Body_Armor" Power 1.15 
 
 [UNIT] "Army_Division"
+  SpecialState Yes
   Tech "U_Army"
   Movie "Units/Images/Ground/Topdown/Army_Division_1.midx"  
   AbstractMovie "Units/Images/Ground/Abstract/Army_Division.midx"
@@ -5014,6 +5013,19 @@ Config "Fusion ABM"
    // Modifier "EMP_Defence_Mod_2"	
 
 	//MoveToTarget "VirtualCity"
+
+[UNIT] "Army_Deploying" COPY "Army_Division"
+  SpecialState No
+  Speed 0
+  TurnSpeed 0
+  delete config "Army Weapons"
+  HighState "Army_Division"
+  TimeToHighState 60
+  AutoOnRest High
+  AutoOnRestDelay 0
+  Icon "Units/Images/Icons/Ground/Army_Division_1.png"  
+  Movie "Units/Images/Ground/Topdown/Army_Division_On_March_1.midx"
+  Model "Units/Images/Ground/Army Division 1 On March.fbx"
 
 [UNIT] "Army_Mobile_Mode" COPY "Army_Division"
   SpecialState Yes
@@ -5587,7 +5599,7 @@ Tech "U_Army_Base"
   CanHostAircrafts "Air_Transport" 3
   CanHostAircrafts airway 1 "Spec_Ops_Helicopter" 2 Patrol 1
   CanHostAircrafts airway 1 "Attack_Helicopter" 5 Patrol 2 AIAutoPatrol
-  Produces "Army_Division"
+  Produces "Army_Deploying"
   Produces "Combat_Engineers"
   ProductionPlacementRadius 100
   
